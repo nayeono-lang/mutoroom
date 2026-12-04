@@ -1,0 +1,9 @@
+node_modules/
+test-results/
+playwright-report/
+.DS_Store
+.claude/settings.local.json
+# 원장님이 보내주신 원본 사진 (사이트에는 안 씀)
+IMG_*.JPG
+images/old/
+.claude/

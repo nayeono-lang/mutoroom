@@ -1,0 +1,15 @@
+{
+  "name": "mutoroom-homepage",
+  "private": true,
+  "description": "뮤토룸헤어&붙임머리 홈페이지 (정적 사이트)",
+  "scripts": {
+    "serve": "python3 -m http.server 5173",
+    "build:en": "node tools/build-en.mjs",
+    "prices": "node tools/sync-naver-prices.mjs",
+    "prices:apply": "node tools/sync-naver-prices.mjs --apply",
+    "test": "node tools/build-en.mjs && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
