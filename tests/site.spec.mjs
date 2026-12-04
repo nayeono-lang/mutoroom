@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 async function open(page, path = "/") {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(path);
+  await page.goto(path === "/" ? "./" : path.replace(/^\//, ""));
   await page.evaluate(() => document.querySelectorAll(".reveal").forEach((e) => e.classList.add("is-in")));
   return errors;
 }

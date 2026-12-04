@@ -7,10 +7,11 @@ export default defineConfig({
   fullyParallel: true,
   reporter: [["list"]],
   use: {
-    baseURL: "http://localhost:5174",
+    // 올라간 홈페이지를 점검하려면: BASE_URL=https://nayeono-lang.github.io/mutoroom/ npx playwright test
+    baseURL: process.env.BASE_URL || "http://localhost:5174/",
     trace: "retain-on-failure",
   },
-  webServer: {
+  webServer: process.env.BASE_URL ? undefined : {
     command: "python3 -m http.server 5174",
     url: "http://localhost:5174/index.html",
     reuseExistingServer: true,
