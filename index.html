@@ -379,6 +379,21 @@
     <span>예상 금액</span><b id="estFloatTotal">0원</b><span class="est-float__arrow">↓</span>
   </a>
 
+  <!-- 견적 카톡 보내기 안내 창 -->
+  <dialog class="kguide" id="kakaoGuide" aria-labelledby="kgTitle">
+    <button type="button" class="kguide__close" id="kgClose" aria-label="닫기">×</button>
+    <p class="kguide__badge" id="kgBadge">✓ 견적을 복사했어요</p>
+    <h3 class="kguide__title" id="kgTitle">카톡 채팅창에 붙여넣기만 하면 돼요</h3>
+    <ol class="kguide__steps">
+      <li><b>아래 버튼</b>을 누르면 카톡 '뮤토룸' 채팅창이 열려요</li>
+      <li>메시지 입력칸을 <b>꾹 눌러 '붙여넣기'</b> (PC는 Ctrl/⌘ + V)</li>
+      <li><b>전송</b>을 누르면 견적 상담 끝!</li>
+    </ol>
+    <pre class="kguide__preview" id="kgPreview"></pre>
+    <a class="btn btn--kakao btn--block" id="kgOpen" data-link="kakaoChat" target="_blank" rel="noopener">카톡 채팅창 열기</a>
+    <button type="button" class="kguide__again" id="kgCopy">견적 다시 복사하기</button>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/config.js"></script>

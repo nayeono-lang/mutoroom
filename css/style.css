@@ -448,6 +448,35 @@ h1, h2, h3, p { margin: 0; }
 .review-cta { margin-top: 16px; }
 .hours-note { margin-top: 8px; font-size: 13px; color: var(--muted); }
 
+/* ---------- 견적 카톡 안내 창 ---------- */
+.kguide {
+  width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto;
+  border: 0; border-radius: 12px; padding: 32px 28px 24px; background: var(--card); color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+.kguide::backdrop { background: rgba(29, 28, 26, 0.45); }
+.kguide__close {
+  position: absolute; top: 10px; right: 12px; width: 40px; height: 40px;
+  border: 0; background: none; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer;
+}
+.kguide__badge { display: inline-block; font-size: 13px; font-weight: 600; color: #2f7a4a; background: #e8f3ec; padding: 4px 10px; border-radius: 999px; }
+.kguide__badge.is-fail { color: #9b3a2a; background: #f7e6e2; }
+.kguide__title { margin: 12px 0 16px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.kguide__steps { counter-reset: kg; display: grid; gap: 8px; margin-bottom: 16px; }
+.kguide__steps li { counter-increment: kg; position: relative; padding-left: 30px; font-size: 15px; color: var(--ink-2); }
+.kguide__steps li::before {
+  content: counter(kg); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%;
+  background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; display: grid; place-items: center;
+}
+.kguide__preview {
+  margin: 0 0 16px; padding: 14px 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  font: 13px/1.6 var(--sans); color: var(--ink-2); white-space: pre-wrap; word-break: keep-all;
+  max-height: 180px; overflow: auto; user-select: all; -webkit-user-select: all;
+}
+.btn--kakao { background: #fee500; border-color: #fee500; color: #191600; font-weight: 600; }
+.btn--kakao:hover { background: #f5dc00; border-color: #f5dc00; }
+.kguide__again { display: block; margin: 12px auto 0; border: 0; background: none; font: inherit; font-size: 13.5px; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 6px; }
+
 /* ---------- 푸터 ---------- */
 .footer { padding: 64px 0 56px; text-align: center; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 .footer__logo { height: 44px; width: auto; margin: 0 auto 14px; mix-blend-mode: multiply; }

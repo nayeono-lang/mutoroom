@@ -361,6 +361,20 @@
     <span>Estimate</span><b id="estFloatTotal">₩0</b><span class="est-float__arrow">↓</span>
   </a>
 
+  <dialog class="kguide" id="kakaoGuide" aria-labelledby="kgTitle">
+    <button type="button" class="kguide__close" id="kgClose" aria-label="Close">×</button>
+    <p class="kguide__badge" id="kgBadge">✓ Estimate copied</p>
+    <h3 class="kguide__title" id="kgTitle">Just paste it into the KakaoTalk chat</h3>
+    <ol class="kguide__steps">
+      <li>Tap the <b>button below</b> to open our KakaoTalk chat</li>
+      <li><b>Press and hold</b> the message box and tap <b>Paste</b> (Ctrl/⌘ + V on a computer)</li>
+      <li>Tap <b>Send</b> and you're done!</li>
+    </ol>
+    <pre class="kguide__preview" id="kgPreview"></pre>
+    <a class="btn btn--kakao btn--block" id="kgOpen" data-link="kakaoChat" target="_blank" rel="noopener">Open KakaoTalk chat</a>
+    <button type="button" class="kguide__again" id="kgCopy">Copy the estimate again</button>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/config.js"></script>

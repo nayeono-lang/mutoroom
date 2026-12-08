@@ -66,8 +66,9 @@
     addonsLegend: "같이 하면 좋은 시술",
     addonInch: (label, inch) => `${label} ${inch}인치`,
     addonBase: (label, inch) => `${label} (${inch}인치 기준)`,
-    estCopied: "견적을 복사했어요. 카톡 창에 붙여 넣어 주세요",
-    estNoCopy: "카톡 창에서 원하는 견적을 알려주세요",
+    kgCopied: "✓ 견적을 복사했어요",
+    kgCopiedAgain: "견적을 다시 복사했어요",
+    kgCopyFail: "복사가 안 됐어요. 아래 견적을 길게 눌러 복사해 주세요",
     sService: "시술",
     sAddons: "같이 할 시술",
     none: "없음",
@@ -77,6 +78,7 @@
     linePoint: (inch, n, p) => `포인트 붙임머리 ${inch}인치 ${n}피스 × ${p}`,
     lineRetouch: (label, n, p) => `${label} ${n}가닥 × ${p}`,
     lineRemoval: "제거비",
+    estHello: "안녕하세요! 홈페이지에서 계산한 견적으로 상담 받고 싶어요 😊",
     estHeader: (name) => `[${name} 견적 상담]`,
     estTotal: "예상 금액",
     estPhoto: "현재 머리 사진도 함께 보내드릴게요!",
@@ -466,11 +468,29 @@
       ).observe($("#estResult"));
     }
 
-    $("#estKakao").addEventListener("click", () => {
+    /* 카카오톡 채널은 채팅창에 글을 미리 넣어 주는 기능이 없어요.
+       그래서 견적을 복사해 두고, 붙여넣기 → 전송만 하면 되도록 안내 창을 보여줘요. */
+    const dlg = $("#kakaoGuide");
+    const showGuide = () => {
+      const text = estimateText();
+      const ok = copyText(text);
+      $("#kgPreview").textContent = text;
+      $("#kgBadge").textContent = ok ? T("kgCopied") : T("kgCopyFail");
+      $("#kgBadge").classList.toggle("is-fail", !ok);
+      if (dlg.showModal) dlg.showModal();
+      else window.open(C.links.kakaoChat, "_blank", "noopener");
+    };
+    $("#estKakao").addEventListener("click", showGuide);
+    $("#kgCopy").addEventListener("click", () => {
       const ok = copyText(estimateText());
-      window.open(C.links.kakaoChat, "_blank", "noopener");
-      toast(ok ? T("estCopied") : T("estNoCopy"));
+      toast(ok ? T("kgCopiedAgain") : T("kgCopyFail"));
     });
+    $("#kgOpen").addEventListener("click", () => {
+      copyText(estimateText()); // 열기 직전에 한 번 더 복사 (다른 걸 복사했을 수도 있어서)
+      setTimeout(() => dlg.close(), 300);
+    });
+    $("#kgClose").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => e.target === dlg && dlg.close());
   }
 
   function readEstimate() {
@@ -531,6 +551,8 @@
   function estimateText() {
     const r = readEstimate();
     return [
+      T("estHello"),
+      ``,
       T("estHeader", C.shop.name),
       ...r.spec.map(([k, v]) => `· ${k}: ${v}`),
       `· ${T("estTotal")}: ${won(r.total)}~`,

@@ -139,3 +139,24 @@ test("방문 통계: ID 가 비어 있으면 아무것도 안 불러와요", asy
   expect(hits).toEqual([]);
   expect(await page.evaluate(() => typeof window.gtag)).toBe("undefined");
 });
+
+test("견적 카톡 상담: 견적을 복사하고 붙여넣기 안내 창을 보여줘요", async ({ page, context, browserName }) => {
+  await open(page);
+  await page.locator("#estFields label.chip", { hasText: "22인치" }).click();
+  await page.click("#estKakao");
+  const dlg = page.locator("#kakaoGuide");
+  await expect(dlg).toBeVisible();
+  await expect(page.locator("#kgBadge")).toHaveText("✓ 견적을 복사했어요");
+  await expect(page.locator("#kgPreview")).toContainText("안녕하세요!");
+  await expect(page.locator("#kgPreview")).toContainText("22인치");
+  await expect(page.locator("#kgOpen")).toHaveAttribute("href", C.links.kakaoChat);
+  // 복사된 내용이 견적과 같은지
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const clip = await page.evaluate(() => navigator.clipboard.readText().catch(() => null));
+  if (clip !== null) expect(clip).toBe(await page.locator("#kgPreview").textContent());
+  // 카톡 열기 → 새 창 + 안내 창 닫힘
+  const [popup] = await Promise.all([context.waitForEvent("page"), page.click("#kgOpen")]);
+  expect(popup.url()).toContain("pf.kakao.com");
+  await popup.close();
+  await expect(dlg).toBeHidden();
+});
